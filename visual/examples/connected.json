@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "catalogue-query-connected",
+  "title": "Catalogue queries: connected consumer",
+  "status": "example",
+  "view": "component",
+  "focus": "component",
+  "definitions": [
+    {
+      "id": "com.clodhub.catalogue-query",
+      "name": "Catalogue queries",
+      "kind": "component",
+      "status": "example",
+      "package": "pkg:clod/com.clodhub/catalogue-query",
+      "version": "0.1.0",
+      "ports": [
+        {
+          "id": "catalogue-query",
+          "name": "Catalogue query",
+          "direction": "output",
+          "kind": "interface",
+          "type": "com.clodhub/catalogue-query",
+          "version": "1.0.0"
+        }
+      ],
+      "settings": []
+    },
+    {
+      "id": "consumer",
+      "name": "Example application consumer",
+      "kind": "application",
+      "status": "example",
+      "revision": "0.1.0",
+      "ports": [
+        {
+          "id": "catalogue-query",
+          "name": "Catalogue query",
+          "direction": "input",
+          "kind": "interface",
+          "type": "com.clodhub/catalogue-query",
+          "version": "1.0.0",
+          "required": true,
+          "cardinality": "one"
+        }
+      ],
+      "settings": []
+    }
+  ],
+  "instances": [
+    {
+      "id": "component",
+      "name": "Catalogue queries",
+      "definition": "com.clodhub.catalogue-query",
+      "configuration": {}
+    },
+    {
+      "id": "consumer",
+      "name": "Example consumer",
+      "definition": "consumer",
+      "configuration": {}
+    }
+  ],
+  "connections": [
+    {
+      "source": {
+        "instance": "component",
+        "port": "catalogue-query"
+      },
+      "target": {
+        "instance": "consumer",
+        "port": "catalogue-query"
+      }
+    }
+  ]
+}

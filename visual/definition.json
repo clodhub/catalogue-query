@@ -1,0 +1,19 @@
+{
+  "id": "com.clodhub.catalogue-query",
+  "name": "Catalogue queries",
+  "kind": "component",
+  "status": "example",
+  "package": "pkg:clod/com.clodhub/catalogue-query",
+  "version": "0.1.0",
+  "ports": [
+    {
+      "id": "catalogue-query",
+      "name": "Catalogue query",
+      "direction": "output",
+      "kind": "interface",
+      "type": "com.clodhub/catalogue-query",
+      "version": "1.0.0"
+    }
+  ],
+  "settings": []
+}
